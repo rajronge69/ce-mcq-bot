@@ -35,4 +35,5 @@ jobs:
           git config user.email "actions@github.com"
           git add posted.json
           git diff --cached --quiet || git commit -m "Update posted questions"
+          git pull --rebase origin main
           git push
