@@ -1,34 +1,31 @@
-name: Daily MCQ Telegram Bot
-
+name: Daily MCQ Post
 on:
   schedule:
-    - cron: '30 3 * * *'
-
+    - cron: "30 2 * * *"   # 8:00 AM IST
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  send-mcq:
+  post:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
-      - name: Run MCQ bot
-        run: |
-          python main.py
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python src/main.py
         env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Save posted questions
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add posted.json
+          git diff --cached --quiet || git commit -m "Update posted questions"
+          git push
