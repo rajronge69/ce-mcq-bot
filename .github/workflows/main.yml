@@ -1,7 +1,7 @@
 name: Daily MCQ Post
 on:
   schedule:
-    - cron: "40 2 * * *"
+    - cron: "55 6 * * *"   # test: 12:25 PM IST
   workflow_dispatch:
 
 permissions:
