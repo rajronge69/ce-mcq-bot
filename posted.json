@@ -28,5 +28,10 @@
   "What is the partial safety factor for material strength of structural steel under the ultimate limit state of yield according to IS 800:2007?",
   "Which of the following structural steel sections is generally the most efficient for use as a long column?",
   "What is the effective length factor (K) for a prismatic compression member with one end fixed and the other end free?",
-  "What is the minimum edge distance from the center of a hole to the sheared or hand-flame cut edge of a structural steel plate?"
+  "What is the minimum edge distance from the center of a hole to the sheared or hand-flame cut edge of a structural steel plate?",
+  "What is the maximum slenderness ratio for a structural steel member carrying compressive loads resulting from dead loads and imposed loads?",
+  "In fillet welds, what is the effective throat thickness defined as?",
+  "What is the form factor for a structural steel beam of I-section used in plastic design?",
+  "What is the minimum pitch of bolt holes in a tension member as per IS 800:2007?",
+  "Which of the following failure modes is considered in the block shear design of bolted gusset plates?"
 ]
