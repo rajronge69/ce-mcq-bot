@@ -115,6 +115,13 @@ five-minute schedule without relying on your computer. It needs the Actions secr
 `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_CHAT_ID`; `ADMIN_CHAT_ID` is optional.
 The Gemini model can be set as the `GEMINI_MODEL` Actions variable.
 
+The bot checks SSC, UPSC, MPSC, RRB Mumbai, Assam PSC, Bihar PSC, Chhattisgarh PSC,
+Goa PSC, Haryana PSC, Kerala PSC, Madhya Pradesh PSC, Manipur PSC, Meghalaya PSC,
+Odisha PSC, Rajasthan PSC, Sikkim PSC, Tripura PSC, and West Bengal PSC. It posts only
+new notices it can read and identifies as relevant to civil engineering. An empty or
+unchanged listing does not generate a post. Other organizations, including Deendayal
+Port Authority, are not monitored unless added to the bot configuration.
+
 The workflow saves `seen_v2.json` back to the repository after each scheduled run so
 new notices are processed once across separate cloud runs. The first cloud run creates
 a baseline from the notices currently listed and does not post those older notices.
