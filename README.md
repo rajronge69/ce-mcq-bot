@@ -107,6 +107,24 @@ The workflow runs daily at **02:30 UTC (8:00 AM IST)**. GitHub may start schedul
 4. In **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**. This lets the workflow save `posted.json`.
 5. Run the workflow once manually to test, and then it runs every day on its own.
 
+## Vacancy alerts while your PC is off
+
+`vacancy_bot.py` has its own GitHub Actions workflow at `.github/workflows/vacancy.yml`.
+After this workflow is pushed to the repository's default branch, GitHub runs it on a
+five-minute schedule without relying on your computer. It needs the Actions secrets
+`GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_CHAT_ID`; `ADMIN_CHAT_ID` is optional.
+The Gemini model can be set as the `GEMINI_MODEL` Actions variable.
+
+The workflow saves `seen_v2.json` back to the repository after each scheduled run so
+new notices are processed once across separate cloud runs. The first cloud run creates
+a baseline from the notices currently listed and does not post those older notices.
+To run a safe reader-only check manually, open **Actions → Vacancy Watch → Run workflow**
+and leave **Test only** enabled. Scheduled runs process new notices and can post them.
+Scheduled jobs can start late during GitHub Actions load, so the five-minute interval
+is a target rather than a guaranteed exact delivery time.
+
+Keep `.env` out of Git; put API credentials in GitHub Actions secrets instead.
+
 ## Run the tests
 
 ```bash
@@ -119,6 +137,8 @@ python -m pytest
 - The free Gemini tier has rate limits, so a run can fail on a busy day.
 - Google can retire model names, in which case the `GEMINI_MODEL` variable must be updated.
 - GitHub pauses scheduled workflows on repositories with no activity for 60 days.
+- Scheduled vacancy checks depend on GitHub Actions being enabled for the repository and
+  the required Actions secrets being configured.
 
 ## What I learned
 
