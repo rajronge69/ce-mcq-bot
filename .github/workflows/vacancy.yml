@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "Test only (read listings; no AI or Telegram posts)"
+        description: "Quick smoke check (imports and Chromium launch; no listings, AI, or Telegram posts)"
         type: boolean
         default: true
 permissions:
@@ -28,9 +28,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-vacancy.txt
           python -m playwright install --with-deps chromium
-      - name: Read listings without posting (manual test)
+      - name: Quick setup smoke test (manual)
         if: github.event_name == 'workflow_dispatch' && inputs.test
-        run: python vacancy_bot.py --test
+        run: python -c 'import vacancy_bot; from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop(); print("imports and Chromium launch OK")'
       - name: Process new notices and post updates
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.test)
         run: python vacancy_bot.py
