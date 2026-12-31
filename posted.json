@@ -82,5 +82,10 @@
   "Which method of measurement is adopted for brickwork in arches?",
   "What is the contingency amount usually provided in an estimate?",
   "In center line method of estimation, for every intersection of partition wall with main wall, deduction to be made from center line length is:",
-  "Which of the following costs is considered a direct cost in project estimation?"
+  "Which of the following costs is considered a direct cost in project estimation?",
+  "According to IS 456:2000, what is the maximum strain in concrete at the outermost compression fiber in flexure?",
+  "What is the modular ratio (m) for M20 grade concrete as per working stress method, assuming permissible compressive stress in bending is 7 N/mm\u00b2?",
+  "What is the minimum percentage of tension reinforcement (pt) required in an RCC beam for Fe500 steel to prevent sudden failure?",
+  "Which limit state does deflection control in an RCC structural member primarily fall under?",
+  "What is the nominal shear stress (tau_v) formula for a rectangular RCC beam of width b and effective depth d subjected to shear force V?"
 ]
